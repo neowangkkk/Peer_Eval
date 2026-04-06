@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Evaluation Form for Group Work</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 1.8em; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 0.95em; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px; margin-bottom: 25px; }
+        .card h2 { color: #2c3e50; font-size: 1.2em; margin-bottom: 15px; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+        label { font-weight: 600; display: block; margin-bottom: 6px; }
+        input[type="text"], textarea {
+            width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 6px;
+            font-size: 1em; transition: border-color 0.2s;
+        }
+        input[type="text"]:focus, textarea:focus { border-color: #3498db; outline: none; box-shadow: 0 0 0 3px rgba(52,152,219,0.15); }
+        textarea { resize: vertical; min-height: 100px; }
+
+        .scale-info { background: #eaf4fd; border-left: 4px solid #3498db; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 20px; font-size: 0.9em; }
+
+        .member-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 10px; }
+        .member-names .field label { font-size: 0.9em; }
+
+        .eval-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .eval-table th, .eval-table td { border: 1px solid #e0e0e0; padding: 12px 10px; text-align: center; }
+        .eval-table th { background: #3498db; color: #fff; font-size: 0.85em; }
+        .eval-table th:first-child { text-align: left; width: 40%; }
+        .eval-table th:not(:first-child) { width: 15%; }
+        .eval-table td:first-child { text-align: left; font-size: 0.9em; padding: 12px 14px; }
+        .eval-table tr:nth-child(even) { background: #f9fbfc; }
+        .eval-table tr:hover { background: #eef5fb; }
+        .eval-table .total-row { background: #eaf4fd !important; font-weight: 700; }
+
+        .radio-group { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .radio-group label {
+            display: flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; border: 2px solid #ddd; border-radius: 50%;
+            cursor: pointer; font-weight: 600; font-size: 0.85em; transition: all 0.2s;
+        }
+        .radio-group label:hover { border-color: #3498db; background: #eaf4fd; }
+        .radio-group input[type="radio"] { display: none; }
+
+        .total-display { font-size: 1.2em; font-weight: 700; color: #2c3e50; }
+
+        .btn {
+            display: block; width: 100%; padding: 14px; background: #3498db; color: #fff;
+            border: none; border-radius: 8px; font-size: 1.1em; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .btn:hover { background: #2980b9; }
+        .btn:disabled { background: #95c4e8; cursor: not-allowed; }
+
+        .flash { padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; }
+        .flash.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .flash.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        @media (max-width: 700px) {
+            .eval-table { font-size: 0.8em; }
+            .eval-table th, .eval-table td { padding: 8px 4px; }
+            .radio-group label { width: 28px; height: 28px; font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Peer Evaluation Form for Group Work</h1>
+
+    <div id="flash-container"></div>
+
+    <form id="evalForm" onsubmit="return submitForm(event)">
+        <!-- Evaluator Name -->
+        <div class="card">
+            <h2>Your Information</h2>
+            <label for="evaluator_name">Your Name</label>
+            <input type="text" id="evaluator_name" name="evaluator_name" required placeholder="Enter your full name">
+        </div>
+
+        <!-- Evaluation Table -->
+        <div class="card">
+            <h2>Evaluate Your Group Members</h2>
+            <p class="subtitle">Write the name of each of your group members below. For each person, indicate the extent to which you agree with each statement.</p>
+            <div class="scale-info">
+                <strong>Rating Scale:</strong> 1 = Strongly Disagree &nbsp;|&nbsp; 2 = Disagree &nbsp;|&nbsp; 3 = Agree &nbsp;|&nbsp; 4 = Strongly Agree
+            </div>
+
+            <!-- Member Names -->
+            <div class="member-names">
+                <div class="field">
+                    <label for="member1_name">Group Member 1</label>
+                    <input type="text" id="member1_name" name="member1_name" placeholder="Member 1 name">
+                </div>
+                <div class="field">
+                    <label for="member2_name">Group Member 2</label>
+                    <input type="text" id="member2_name" name="member2_name" placeholder="Member 2 name">
+                </div>
+                <div class="field">
+                    <label for="member3_name">Group Member 3</label>
+                    <input type="text" id="member3_name" name="member3_name" placeholder="Member 3 name">
+                </div>
+                <div class="field">
+                    <label for="member4_name">Group Member 4</label>
+                    <input type="text" id="member4_name" name="member4_name" placeholder="Member 4 name">
+                </div>
+            </div>
+
+            <table class="eval-table">
+                <thead>
+                    <tr>
+                        <th>Evaluation Criteria</th>
+                        <th>Member 1</th>
+                        <th>Member 2</th>
+                        <th>Member 3</th>
+                        <th>Member 4</th>
+                    </tr>
+                </thead>
+                <tbody id="criteria-body"></tbody>
+            </table>
+        </div>
+
+        <!-- Feedback -->
+        <div class="card">
+            <h2>Feedback on Team Dynamics</h2>
+            <label for="feedback_effectiveness">1. How effectively did your group work?</label>
+            <textarea id="feedback_effectiveness" name="feedback_effectiveness" placeholder="Describe how well your group collaborated, communicated, and achieved its goals..."></textarea>
+            <br><br>
+            <label for="feedback_behaviors">2. Were the behaviors of any of your team members particularly valuable or detrimental to the team? Explain.</label>
+            <textarea id="feedback_behaviors" name="feedback_behaviors" placeholder="Describe any notable positive or negative contributions from team members..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Submit Evaluation</button>
+    </form>
+</div>
+
+<script>
+    // =========================================================
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+    // =========================================================
+    const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_URL_HERE";
+
+    const CRITERIA = [
+        "Attends group meetings regularly and arrives on time.",
+        "Completes group assignments on time.",
+        "Responds to group messages (e.g., on Teams, WhatsApp, email) in a timely and constructive manner.",
+        "Proactively communicates their progress, questions, or difficulties to the group rather than staying silent.",
+        "When this member encountered obstacles or could not fulfill a commitment, they informed the group early enough for the team to adjust."
+    ];
+
+    // Build the table rows dynamically
+    const tbody = document.getElementById("criteria-body");
+
+    CRITERIA.forEach((text, qIdx) => {
+        const tr = document.createElement("tr");
+        let html = `<td>${text}</td>`;
+        for (let m = 1; m <= 4; m++) {
+            html += `<td><div class="radio-group">`;
+            for (let v = 1; v <= 4; v++) {
+                html += `
+                    <label class="radio-label" data-member="${m}" data-question="${qIdx + 1}">
+                        <input type="radio" name="member${m}_q${qIdx + 1}" value="${v}">
+                        <span>${v}</span>
+                    </label>`;
+            }
+            html += `</div></td>`;
+        }
+        tr.innerHTML = html;
+        tbody.appendChild(tr);
+    });
+
+    // Total row
+    const totalTr = document.createElement("tr");
+    totalTr.className = "total-row";
+    let totalHtml = `<td>TOTAL</td>`;
+    for (let m = 1; m <= 4; m++) {
+        totalHtml += `<td><span class="total-display" id="total-member${m}">0</span><span style="color:#888;font-weight:400;font-size:0.75em"> / 20</span></td>`;
+    }
+    totalTr.innerHTML = totalHtml;
+    tbody.appendChild(totalTr);
+
+    // Update totals and highlight selected
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener("change", updateTotals);
+    });
+
+    function updateTotals() {
+        for (let m = 1; m <= 4; m++) {
+            let total = 0;
+            for (let q = 1; q <= CRITERIA.length; q++) {
+                const sel = document.querySelector(`input[name="member${m}_q${q}"]:checked`);
+                if (sel) total += parseInt(sel.value);
+            }
+            document.getElementById(`total-member${m}`).textContent = total;
+        }
+        document.querySelectorAll(".radio-label").forEach(label => {
+            const input = label.querySelector('input[type="radio"]');
+            if (input.checked) {
+                label.style.background = "#3498db";
+                label.style.color = "#fff";
+                label.style.borderColor = "#3498db";
+            } else {
+                label.style.background = "";
+                label.style.color = "";
+                label.style.borderColor = "#ddd";
+            }
+        });
+    }
+
+    // Flash message helper
+    function showFlash(message, type) {
+        const container = document.getElementById("flash-container");
+        container.innerHTML = `<div class="flash ${type}">${message}</div>`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Submit form to Google Sheets
+    function submitForm(e) {
+        e.preventDefault();
+
+        const evaluator = document.getElementById("evaluator_name").value.trim();
+        if (!evaluator) {
+            showFlash("Please enter your name.", "error");
+            return false;
+        }
+
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.textContent = "Submitting...";
+
+        // Collect all form data
+        const data = {
+            timestamp: new Date().toLocaleString(),
+            evaluator_name: evaluator
+        };
+
+        for (let i = 1; i <= 4; i++) {
+            data[`member${i}_name`] = document.getElementById(`member${i}_name`).value.trim();
+            let total = 0;
+            for (let j = 1; j <= CRITERIA.length; j++) {
+                const sel = document.querySelector(`input[name="member${i}_q${j}"]:checked`);
+                const val = sel ? parseInt(sel.value) : 0;
+                data[`member${i}_q${j}`] = val;
+                total += val;
+            }
+            data[`member${i}_total`] = total;
+        }
+
+        data.feedback_effectiveness = document.getElementById("feedback_effectiveness").value.trim();
+        data.feedback_behaviors = document.getElementById("feedback_behaviors").value.trim();
+
+        // Send to Google Apps Script
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            showFlash("Thank you! Your peer evaluation has been submitted successfully.", "success");
+            document.getElementById("evalForm").reset();
+            updateTotals();
+            btn.disabled = false;
+            btn.textContent = "Submit Evaluation";
+        })
+        .catch(err => {
+            showFlash("Error submitting form. Please try again. (" + err.message + ")", "error");
+            btn.disabled = false;
+            btn.textContent = "Submit Evaluation";
+        });
+
+        return false;
+    }
+</script>
+</body>
+</html>
