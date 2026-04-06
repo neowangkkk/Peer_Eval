@@ -250,12 +250,13 @@
         data.feedback_effectiveness = document.getElementById("feedback_effectiveness").value.trim();
         data.feedback_behaviors = document.getElementById("feedback_behaviors").value.trim();
 
-        // Send to Google Apps Script
+        // Send to Google Apps Script as form data
+        const formData = new FormData();
+        formData.append("data", JSON.stringify(data));
         fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
+            body: formData
         })
         .then(() => {
             showFlash("Thank you! Your peer evaluation has been submitted successfully.", "success");

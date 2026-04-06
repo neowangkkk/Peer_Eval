@@ -1,11 +1,14 @@
 // ============================================================
 // Google Apps Script — paste this into your Google Sheet's
 // Apps Script editor (Extensions > Apps Script)
+// Then re-deploy: Deploy > Manage deployments > Edit > New version > Deploy
 // ============================================================
 
 function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
+
+  // Parse data sent as form field
+  var data = JSON.parse(e.parameter.data);
 
   // Write headers on first row if the sheet is empty
   if (sheet.getLastRow() === 0) {
