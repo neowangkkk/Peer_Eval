@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Evaluation Form for Group Work</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 1.8em; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 0.95em; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px; margin-bottom: 25px; }
+        .card h2 { color: #2c3e50; font-size: 1.2em; margin-bottom: 15px; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+        label { font-weight: 600; display: block; margin-bottom: 6px; }
+        input[type="text"], textarea {
+            width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 6px;
+            font-size: 1em; transition: border-color 0.2s;
+        }
+        input[type="text"]:focus, textarea:focus { border-color: #3498db; outline: none; box-shadow: 0 0 0 3px rgba(52,152,219,0.15); }
+        textarea { resize: vertical; min-height: 100px; }
+
+        .scale-info { background: #eaf4fd; border-left: 4px solid #3498db; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 20px; font-size: 0.9em; }
+
+        .member-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 10px; }
+        .member-names .field label { font-size: 0.9em; }
+
+        .eval-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .eval-table th, .eval-table td { border: 1px solid #e0e0e0; padding: 12px 10px; text-align: center; }
+        .eval-table th { background: #3498db; color: #fff; font-size: 0.85em; }
+        .eval-table th:first-child { text-align: left; width: 40%; }
+        .eval-table th:not(:first-child) { width: 15%; }
+        .eval-table td:first-child { text-align: left; font-size: 0.9em; padding: 12px 14px; }
+        .eval-table tr:nth-child(even) { background: #f9fbfc; }
+        .eval-table tr:hover { background: #eef5fb; }
+        .eval-table .total-row { background: #eaf4fd !important; font-weight: 700; }
+
+        .radio-group { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .radio-group label {
+            display: flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; border: 2px solid #ddd; border-radius: 50%;
+            cursor: pointer; font-weight: 600; font-size: 0.85em; transition: all 0.2s;
+        }
+        .radio-group label:hover { border-color: #3498db; background: #eaf4fd; }
+        .radio-group input[type="radio"] { display: none; }
+        .radio-group input[type="radio"]:checked + span {
+            /* handled by parent label via JS */
+        }
+
+        .total-display { font-size: 1.2em; font-weight: 700; color: #2c3e50; }
+
+        .btn {
+            display: block; width: 100%; padding: 14px; background: #3498db; color: #fff;
+            border: none; border-radius: 8px; font-size: 1.1em; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .btn:hover { background: #2980b9; }
+
+        .flash { padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; }
+        .flash.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .flash.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .results-link { text-align: center; margin-top: 15px; }
+        .results-link a { color: #3498db; text-decoration: none; font-weight: 500; }
+        .results-link a:hover { text-decoration: underline; }
+
+        @media (max-width: 700px) {
+            .eval-table { font-size: 0.8em; }
+            .eval-table th, .eval-table td { padding: 8px 4px; }
+            .radio-group label { width: 30px; height: 30px; font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Peer Evaluation Form for Group Work</h1>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for msg in messages %}
+    <div class="flash {% if 'Thank' in msg %}success{% else %}error{% endif %}">{{ msg }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form action="/submit" method="POST" id="evalForm">
+        <!-- Evaluator Name -->
+        <div class="card">
+            <h2>Your Information</h2>
+            <label for="evaluator_name">Your Name</label>
+            <input type="text" id="evaluator_name" name="evaluator_name" required placeholder="Enter your full name">
+        </div>
+
+        <!-- Evaluation Table -->
+        <div class="card">
+            <h2>Evaluate Your Group Members</h2>
+            <p class="subtitle">Write the name of each of your group members below. For each person, indicate the extent to which you agree with each statement.</p>
+            <div class="scale-info">
+                <strong>Rating Scale:</strong> 1 = Strongly Disagree &nbsp;|&nbsp; 2 = Disagree &nbsp;|&nbsp; 3 = Agree &nbsp;|&nbsp; 4 = Strongly Agree
+            </div>
+
+            <!-- Member Names -->
+            <div class="member-names">
+                {% for i in range(1, 5) %}
+                <div class="field">
+                    <label for="member{{ i }}_name">Group Member {{ i }}</label>
+                    <input type="text" id="member{{ i }}_name" name="member{{ i }}_name" placeholder="Member {{ i }} name">
+                </div>
+                {% endfor %}
+            </div>
+
+            <table class="eval-table">
+                <thead>
+                    <tr>
+                        <th>Evaluation Criteria</th>
+                        <th>Member 1</th>
+                        <th>Member 2</th>
+                        <th>Member 3</th>
+                        <th>Member 4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for q_idx in range(criteria|length) %}
+                    <tr>
+                        <td>{{ criteria[q_idx] }}</td>
+                        {% for m in range(1, 5) %}
+                        <td>
+                            <div class="radio-group">
+                                {% for v in range(1, 5) %}
+                                <label class="radio-label" data-member="{{ m }}" data-question="{{ q_idx + 1 }}">
+                                    <input type="radio" name="member{{ m }}_q{{ q_idx + 1 }}" value="{{ v }}">
+                                    <span>{{ v }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                    <tr class="total-row">
+                        <td>TOTAL</td>
+                        {% for m in range(1, 5) %}
+                        <td><span class="total-display" id="total-member{{ m }}">0</span><span style="color:#888;font-weight:400;font-size:0.75em"> / 20</span></td>
+                        {% endfor %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Feedback -->
+        <div class="card">
+            <h2>Feedback on Team Dynamics</h2>
+            <label for="feedback_effectiveness">1. How effectively did your group work?</label>
+            <textarea id="feedback_effectiveness" name="feedback_effectiveness" placeholder="Describe how well your group collaborated, communicated, and achieved its goals..."></textarea>
+            <br><br>
+            <label for="feedback_behaviors">2. Were the behaviors of any of your team members particularly valuable or detrimental to the team? Explain.</label>
+            <textarea id="feedback_behaviors" name="feedback_behaviors" placeholder="Describe any notable positive or negative contributions from team members..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Submit Evaluation</button>
+    </form>
+
+    <div class="results-link">
+        <a href="/results">View All Responses (Admin)</a>
+    </div>
+</div>
+
+<script>
+    // Update totals and highlight selected radio buttons
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', updateTotals);
+    });
+
+    function updateTotals() {
+        for (let m = 1; m <= 4; m++) {
+            let total = 0;
+            for (let q = 1; q <= {{ criteria|length }}; q++) {
+                const selected = document.querySelector(`input[name="member${m}_q${q}"]:checked`);
+                if (selected) total += parseInt(selected.value);
+            }
+            document.getElementById(`total-member${m}`).textContent = total;
+        }
+
+        // Highlight selected radio labels
+        document.querySelectorAll('.radio-label').forEach(label => {
+            const input = label.querySelector('input[type="radio"]');
+            if (input.checked) {
+                label.style.background = '#3498db';
+                label.style.color = '#fff';
+                label.style.borderColor = '#3498db';
+            } else {
+                label.style.background = '';
+                label.style.color = '';
+                label.style.borderColor = '#ddd';
+            }
+        });
+    }
+</script>
+</body>
+</html>

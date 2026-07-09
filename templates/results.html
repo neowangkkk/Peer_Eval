@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Evaluation - Results</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 25px; }
+        .back-link { text-align: center; margin-bottom: 20px; }
+        .back-link a { color: #3498db; text-decoration: none; font-weight: 500; }
+        .back-link a:hover { text-decoration: underline; }
+
+        .response-card {
+            background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 25px; margin-bottom: 25px;
+        }
+        .response-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+        .response-header h2 { color: #2c3e50; font-size: 1.1em; }
+        .response-header .timestamp { color: #999; font-size: 0.85em; }
+
+        .scores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        .member-score { background: #f9fbfc; border-radius: 8px; padding: 12px 15px; border: 1px solid #e8edf2; }
+        .member-score h3 { font-size: 0.95em; color: #2c3e50; margin-bottom: 6px; }
+        .member-score .score-detail { font-size: 0.85em; color: #666; }
+        .member-score .total { font-size: 1.1em; font-weight: 700; color: #3498db; margin-top: 4px; }
+
+        .feedback-section { margin-top: 12px; }
+        .feedback-section h3 { font-size: 0.95em; color: #2c3e50; margin-bottom: 4px; }
+        .feedback-section p { font-size: 0.9em; color: #555; background: #f9fbfc; padding: 10px 14px; border-radius: 6px; border: 1px solid #e8edf2; }
+
+        .empty-msg { text-align: center; color: #999; padding: 60px 20px; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Submitted Evaluations</h1>
+    <div class="back-link"><a href="/">&larr; Back to Form</a></div>
+
+    {% if rows|length == 0 %}
+    <div class="empty-msg">No responses yet. Be the first to submit an evaluation!</div>
+    {% endif %}
+
+    {% for row in rows %}
+    <div class="response-card">
+        <div class="response-header">
+            <h2>Evaluator: {{ row.evaluator_name }}</h2>
+            <span class="timestamp">{{ row.timestamp }}</span>
+        </div>
+
+        <div class="scores-grid">
+            {% for i in range(1, 5) %}
+            {% set mname = row['member' ~ i ~ '_name'] %}
+            {% if mname %}
+            <div class="member-score">
+                <h3>{{ mname }}</h3>
+                {% for j in range(1, 6) %}
+                <div class="score-detail">Q{{ j }}: {{ row['member' ~ i ~ '_q' ~ j] }}</div>
+                {% endfor %}
+                <div class="total">Total: {{ row['member' ~ i ~ '_total'] }} / 20</div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        {% if row.feedback_effectiveness or row.feedback_behaviors %}
+        <div class="feedback-section">
+            {% if row.feedback_effectiveness %}
+            <h3>Group Effectiveness</h3>
+            <p>{{ row.feedback_effectiveness }}</p>
+            {% endif %}
+            {% if row.feedback_behaviors %}
+            <h3>Notable Behaviors</h3>
+            <p>{{ row.feedback_behaviors }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>
